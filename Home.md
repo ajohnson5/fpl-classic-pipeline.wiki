@@ -62,7 +62,7 @@ The data used for this project is exclusively collected using the Fantasy Premie
 
 The main ones I utilised are shown below where {gw} and {manager_id} can be changed accordingly. 
 
-*  https://fantasy.premierleague.com/api/bootstrap-static/ - Main endpoints which contains general information such as teams and player aggregate stats.
+*  https://fantasy.premierleague.com/api/bootstrap-static/ - Main endpoint which contains general information such as teams and player aggregate stats.
 *  https://fantasy.premierleague.com/api/event/{gw}/live/ - Player stats for all players in the Premier League for a gameweek = {gw}.
 *  https://fantasy.premierleague.com/api/entry/{manager_id}/event/{gw}/picks/ - Manager stats for {manager_id} in gameweek = {gw}.
 
