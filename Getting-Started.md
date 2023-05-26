@@ -17,7 +17,7 @@ If you just want to get the pipeline up and running then I would suggest using t
     1. python3 -m venv venv
     2. source venv/bin/activate
 4. Run `pip install -r requirements.txt`
-5. Create a .env file with the following variables and fill out the contents.
+5. Create a .env file with the following variables and fill out the contents. This is where you can specify the League ID you want to use for the project.
 ```shell
 PROJECT_ID=<GCP PROJECT ID>
 PROJECT_DATASET=<BigQuery Dataset Name>
