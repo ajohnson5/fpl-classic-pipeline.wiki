@@ -65,7 +65,7 @@ This guide assumes you already have Terraform installed but once again there are
 5.  Once this is completed you can create a report by clicking the "CREATE REPORT" button once again in the top right corner.
 6.  Drag and drop as you wish. A basic example can be seen here: [Looker Studio Dashboard](https://lookerstudio.google.com/s/lki_J_LTn8M).
 
-### FAQ:
+### FAQ
 
 1. Only the first gameweek of data is added when I start the pipeline?
 
