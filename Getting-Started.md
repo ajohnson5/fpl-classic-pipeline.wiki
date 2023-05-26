@@ -72,7 +72,7 @@ This guide assumes you already have Terraform installed but once again there are
     * This is because the pipeline is initiated by a sensor which checks if a gameweek is completed and increments after each successful run. This sensor runs every 12 hours but can easily be changed to say 30 seconds in the `fixture_sensor.py` file. Once changed the pipeline will run the pipeline every 30 seconds for a gameweek until no more completed gameweeks are left. Alternatively you can add the gameweek partitions you desire in Dagit and then materialize the assets you want for the partitions you want.
 
 2. I have run the pipeline for the gameweeks I want, but what do I do now that I have the data?
-    *  You can run some SQL queries on the BigQuery tables depending on your interests. Some examples can be seen in the asset group "Analytics" such as transfers a manager made. 
+    *  You can run SQL queries on the BigQuery tables depending on your interests. Some examples can be seen in the asset group "Analytics" such as transfers a manager made. 
     *  Additionally you can connect to a reporting tool to create dashboards and visualisations. Since we are working with GCP it is easy to connect your BigQuery tables to Looker Studio. 
 
 3. Data is not being collected for all of the managers in my league?
