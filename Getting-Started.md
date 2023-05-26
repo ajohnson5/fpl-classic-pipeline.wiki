@@ -5,7 +5,7 @@ If you want to join in on the fun and inspect the performance of your own league
 *  Local deployment - branch = "local"
 
 If you just want to get the pipeline up and running then I would suggest using the local deployment as this requires the least configuration and preparation. With all of the deployments I assume you have a GCP account and have your service-account credentials stored on your machine. The environment variable 
-`GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for connecting visualising your data using Looker Studio.
+`GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for visualising your data using Looker Studio.
 
 
 
@@ -14,8 +14,8 @@ If you just want to get the pipeline up and running then I would suggest using t
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
 2. Switch to the "local" branch.
 3. Set up and active a Python virtual environment. Linux commands are shown below.
-  1.  python3 -m venv venv
-  2.  source venv/bin/activate
+    1. python3 -m venv venv
+    2. source venv/bin/activate
 4. Run `pip install -r requirements.txt`
 5. Create a .env file with the following variables and fill out the contents.
 ```shell
@@ -49,10 +49,10 @@ This guide assumes you already have Terraform installed but once again there are
 3. Follow steps 5 from the Local deployment above. Check the GCP project also exists already.
 4. Navigate into the terraform folder within the repository.
 5. Run the following commands:
-  1. `terraform init`
-  2. `terraform validate`
-  3. `terraform plan`
-  4. `terraform apply` - If asked for confirmation type yes.
+    1. `terraform init`
+    2. `terraform validate`
+    3. `terraform plan`
+    4. `terraform apply` - If asked for confirmation type yes.
 6. Optional - If you wish to use Dagit, Dagster's UI, you first need to port forward port 3000. Then you can visit "http://localhost:3000/" in your web browser.
 
 
@@ -69,19 +69,19 @@ This guide assumes you already have Terraform installed but once again there are
 
 1. Only the first gameweek of data is added when I start the pipeline?
 
-  * This is because the pipeline is initiated by a sensor which checks if a gameweek is completed and increments after each successful run. This sensor runs every 12 hours but can easily be changed to say 30 seconds in the `fixture_sensor.py` file. Once changed the pipeline will run the pipeline every 30 seconds for a gameweek until no more completed gameweeks are left. Alternatively you can add the gameweek partitions you desire in Dagit and then materialize the assets you want for the partitions you want.
+    * This is because the pipeline is initiated by a sensor which checks if a gameweek is completed and increments after each successful run. This sensor runs every 12 hours but can easily be changed to say 30 seconds in the `fixture_sensor.py` file. Once changed the pipeline will run the pipeline every 30 seconds for a gameweek until no more completed gameweeks are left. Alternatively you can add the gameweek partitions you desire in Dagit and then materialize the assets you want for the partitions you want.
 
 2. I have run the pipeline for the gameweeks I want, but what do I do now that I have the data?
-  *  You can run some SQL queries on the BigQuery tables depending on your interests. Some examples can be seen in the asset group "Analytics" such as transfers a manager made. 
-  *  Additionally you can connect to a reporting tool to create dashboards and visualisations. Since we are working with GCP it is easy to connect your BigQuery tables to Looker Studio. 
+    *  You can run some SQL queries on the BigQuery tables depending on your interests. Some examples can be seen in the asset group "Analytics" such as transfers a manager made. 
+    *  Additionally you can connect to a reporting tool to create dashboards and visualisations. Since we are working with GCP it is easy to connect your BigQuery tables to Looker Studio. 
 
 3. Data is not being collected for all of the managers in my league?
-  *  The pipeline will only collect data from the first 50 managers in the league so I would recommend only selecting a small league.
+    *  The pipeline will only collect data from the first 50 managers in the league so I would recommend only selecting a small league.
 
 4. How much does it cost to run this pipeline?
-  * If you are running either the local or docker-compose deployment then the costs of the pipeline will be very minimal as you will most likely stay within the GCP free tier. However for the terraform deployment the cost can quickly add up to the virtual machine. 
+    * If you are running either the local or docker-compose deployment then the costs of the pipeline will be very minimal as you will most likely stay within the GCP free tier. However for the terraform deployment the cost can quickly add up to the virtual machine. 
 
 5. Where is the code for the Dash web app?
 
-  * The code is not in this GitHub repository since I wanted to keep this project self-contained and focus on the data engineering aspect.
+    * The code is not in this GitHub repository since I wanted to keep this project self-contained and focus on the data engineering aspect.
 
