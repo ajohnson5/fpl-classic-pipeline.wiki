@@ -1,6 +1,3 @@
-#Home 
----
-
 ## File Structure
 
 
