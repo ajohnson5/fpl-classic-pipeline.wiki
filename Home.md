@@ -106,7 +106,7 @@ I have decided to create a Dash web-app for my visualisations since I wanted gre
 Rather than using the BigQuery tables to service the Dash app I defined some analytical queries which will store their output in a GCS bucket. One of the queries, known as "transfers,"  returns the transfers managers' made for a given gameweek and the number of points the transfers in and out achieved. The results of this query is showcased in the "Transfer Performance" tab.
 
 
-### To Do List
+## To Do List
 
 * Add docstrings to query assets
 * Update resource config to utilize Pythonic config
