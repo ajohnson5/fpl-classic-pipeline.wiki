@@ -1,8 +1,8 @@
 If you want to join in on the fun and inspect the performance of your own league then there are three entry points.
 
-*  Complete deployment with Terraform - branch = "main"
-*  Docker-Compose only deployment - branch = "main"
-*  Local deployment - branch = "local"
+*  Complete deployment with Terraform - branch = main
+*  Docker-Compose only deployment - branch = main
+*  Local deployment - branch = local
 
 If you just want to get the pipeline up and running then I would suggest using the local deployment as this requires the least configuration and preparation. With all of the deployments I assume you have a GCP account and have your service-account credentials stored on your machine. The environment variable 
 `GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for visualising your data using Looker Studio.
@@ -29,7 +29,7 @@ POSTGRES_DB=fpl_db
 ```
 6. If the GCP project, dataset and bucket do not already exist, create then before proceeding.
 7. Run `dagster dev`.
-8. Optional - If you wish to use Dagit, Dagster's UI, visit "http://localhost:3000/" in your web browser. 
+8. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser. 
 
 
 ### Docker-Compose Deployment
@@ -38,7 +38,7 @@ This guide assumes you already have docker-compose installed but if not there ar
 2. Switch to the "main" branch.
 3. Follow step 5 and 6 from the Local deployment above.
 4. Run `docker-compose build` and then `docker-compose up`.
-5. Optional - If you wish to use Dagit, Dagster's UI, visit "http://localhost:3000/" in your web browser.
+5. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser.
 
 
 
@@ -53,7 +53,7 @@ This guide assumes you already have Terraform installed but once again there are
     2. `terraform validate`
     3. `terraform plan`
     4. `terraform apply` - If asked for confirmation type yes.
-6. Optional - If you wish to use Dagit, Dagster's UI, you first need to port forward port 3000. Then you can visit "http://localhost:3000/" in your web browser.
+6. Optional - If you wish to use Dagit, Dagster's UI, you first need to port forward port 3000. Then you can visit http://localhost:3000/ in your web browser.
 
 
 ### Looker Studio
