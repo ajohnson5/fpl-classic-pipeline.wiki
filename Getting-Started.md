@@ -1,7 +1,3 @@
-# Getting Started
-
----
-
 If you want to join in on the fun and inspect the performance of your own league then there are three entry points.
 
 *  Complete deployment with Terraform - branch = "main"
