@@ -76,7 +76,7 @@ This guide assumes you already have Terraform installed but once again there are
     *  Additionally you can connect to a reporting tool to create dashboards and visualisations. Since we are working with GCP it is easy to connect your BigQuery tables to Looker Studio. 
 
 3. Data is not being collected for all of the managers in my league?
-    *  The pipeline will only collect data from the first 50 managers in the league so I would recommend only selecting a small league.
+    *  The pipeline will only collect data from the first 50 managers in the league so I would recommend only selecting a small league. Using a larger league will increase both the run times for the pipeline but also the costs for the GCP services.
 
 4. How much does it cost to run this pipeline?
     * If you are running either the local or docker-compose deployment then the costs of the pipeline will be very minimal as you will most likely stay within the GCP free tier. However for the terraform deployment the cost can quickly add up to the virtual machine. 
