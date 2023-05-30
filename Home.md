@@ -87,21 +87,25 @@ The whole pipeline is orchestrated using Dagster. From a high level the pipeline
 
 ### Sensor
 
-Initiation of the pipeline is handled using a sensor from Dagster. This sensor checks to see if a new gameweek has been completed every 12 hours, could be configured to every 30 seconds if you want, and if it has then a new partition is added corresponding to the recently completed gameweek. The pipeline is then run for this new partition. Using a sensor eliminates the drawbacks of using a time-based partition or static partition.
-*   With a time-based partition, you need to define the granularity of time used to partition and run the pipeline, whether it be hourly or weekly. Unfortunately, while games are organised into gameweeks, these gameweeks do not follow a regular weekly schedule. Fixtures are constantly changing due to cup games, international breaks and world cups which in turn alters the gameweek completion time.  Sensors eliminate this headache as it is constantly checking to see if a new gameweek has been finished, and if so adds a partition.
-*   Static partitions, such as [1,2,3,...,38],  require manual materialization which sensors once again achieve.
+Initiation of the pipeline is handled using a sensor from Dagster. This sensor checks to see if a new gameweek has been completed every 12 hours, could be configured to every 30 seconds if you want, and if it has then a new partition is added corresponding to the recently completed gameweek. The pipeline is then run for this new partition. Using a sensor along with Dynamic Partitions, detailed below in the partitions section,  eliminates the drawbacks of using a time-based partition or static partition for this particular project.
+
+
+*   With a time-based partition, you need to define the granularity of time used to partition and run the pipeline, whether it be hourly or weekly. Unfortunately, while games are organised into gameweeks, these gameweeks do not follow a regular weekly schedule. Fixtures are constantly changing due to cup games, international breaks and world cups which in turn alters the gameweek completion time.  Sensors eliminate this headache as it is constantly checking to see if a new gameweek has been finished, and if so adds a partition and kicks off the pipeline.
+*   Static partitions, such as [1,2,3,...,38] require manual materialization which sensors once again achieve.
 
 
 
 ### Partitions/Backfills
 
-As mentioned above most of the assets, apart from the BigQuery assets are partitioned by gameweek. Using these partitions make it very easy to perform backfills for any assets you want via Dagit. The BigQuery assets are not partitioned as it was a simpler solution to simply reload all of the data into the table than try to load in a single file at a time as this would require implementing slowly changing dimensions to keep track of new and old records when performing backfills. Also note the volume of data is relatively minimal for this project
+As mentioned above most of the assets, apart from the BigQuery assets are partitioned by gameweek. Using these partitions make it very easy to perform backfills for any assets you want via Dagit. To model gameweeks as partitions I utilised Dagster's Dynamic Partitions which will add or remove partitions depending on a trigger of some kind. The trigger for this project was completion of a gameweek - I checked this using the FPL API endpoints.
+
+The BigQuery assets are not partitioned as it was a simpler solution to reload all of the data into the table than try to load in a single file at a time as this would require implementing slowly changing dimensions to keep track of new and old records when performing backfills. Also note the volume of data is relatively minimal for this project and BigQuery does not charge for batch data loading.
 
 
 
 ### Analysis/Visualisation
 
-I have decided to create a Dash web-app for my visualisations since I wanted greater control over the way I presented by charts. Also a lot of the analysis I wanted to perform was not possible using tools such as Looker Studio or Apache Superset. Regardless I have still included a step in the Getting Started section to connect to the BigQuery Tables in Looker Studio so you can visualise the data right of the bat.
+I have decided to create a Dash web-app for my visualisations since I wanted greater control over the way I presented the charts. Also a lot of the analysis I wanted to perform was not possible using tools such as Looker Studio or Apache Superset. Regardless I have still included a step in the Getting Started section to connect to the BigQuery Tables in Looker Studio so you can visualise the data right of the bat.
 
 Rather than using the BigQuery tables to service the Dash app I defined some analytical queries which will store their output in a GCS bucket. One of the queries, known as "transfers,"  returns the transfers managers' made for a given gameweek and the number of points the transfers in and out achieved. The results of this query is showcased in the "Transfer Performance" tab.
 
