@@ -4,8 +4,7 @@ If you want to join in on the fun and inspect the performance of your own league
 *  Docker-Compose only deployment - branch = main
 *  Local deployment - branch = local
 
-If you just want to get the pipeline up and running then I would suggest using the local deployment as this requires the least configuration and preparation. With all of the deployments I assume you have a GCP account and have your service-account credentials stored on your machine. The environment variable 
-`GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for visualising your data using Looker Studio.
+With all of the deployments I assume you have a GCP account and have your service-account credentials stored on your machine. The environment variable `GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for visualising your data using Looker Studio.
 
 
 
