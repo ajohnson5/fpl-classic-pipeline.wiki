@@ -78,10 +78,13 @@ This guide assumes you already have Terraform installed but once again there are
 3. Data is not being collected for all of the managers in my league?
     *  The pipeline will only collect data from the first 50 managers in the league so I would recommend only selecting a small league. Using a larger league will increase both the run times for the pipeline but also the costs for the GCP services.
 
-4. How much does it cost to run this pipeline?
+4. I am using the "docker-compose" deployment and have tried to run `docker-compose up` after previously stopping the containers and there is now an error appearing.
+    * I am using the `DockerRunLauncher` in Dagster which creates a docker container and actually executes the code when a run is initiated. Once the code has finished executing the newly created container is exited. These containers are created using the same image as the user_code container which seems to cause an issue when you want to redeploy the docker containers. To rectify this issue we can remove these "extra" containers once they have exited using the command `docker rm $(docker ps -a -f status=exited -q)`.
+
+5. How much does it cost to run this pipeline?
     * If you are running either the local or docker-compose deployment then the costs of the pipeline will be very minimal as you will most likely stay within the GCP free tier. However for the terraform deployment the cost can quickly add up to the virtual machine. 
 
-5. Where is the code for the Dash web app?
+6. Where is the code for the Dash web app?
 
     * The code is not in this GitHub repository since I wanted to keep this project self-contained and focus on the data engineering aspect.
 
