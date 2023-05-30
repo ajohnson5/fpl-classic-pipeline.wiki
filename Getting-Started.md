@@ -16,7 +16,7 @@ With all of the deployments I assume you have a GCP account and have your servic
     1. `python3 -m venv venv`
     2. `source venv/bin/activate`
 4. Run `pip install -r requirements.txt`
-5. Create a .env file with the following variables and fill out the contents. This is where you specify the League ID you want to use for the project.
+5. Create a `.env` file with the following variables and fill out the contents. This is where you specify the League ID you want to use for the project.
 ```shell
 PROJECT_ID=<GCP PROJECT ID>
 PROJECT_DATASET=<BigQuery Dataset Name>
