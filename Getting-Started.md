@@ -12,10 +12,10 @@ If you just want to get the pipeline up and running then I would suggest using t
 ### Local Deployment
 
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "local" branch.
+2. Switch to the "local" branch - `git switch local`
 3. Set up and active a Python virtual environment. Linux commands are shown below.
-    1. python3 -m venv venv
-    2. source venv/bin/activate
+    1. `python3 -m venv venv`
+    2. `source venv/bin/activate`
 4. Run `pip install -r requirements.txt`
 5. Create a .env file with the following variables and fill out the contents. This is where you specify the League ID you want to use for the project.
 ```shell
@@ -35,7 +35,7 @@ POSTGRES_DB=fpl_db
 ### Docker-Compose Deployment
 This guide assumes you already have docker-compose installed but if not there are many guides out there for you depending on your OS.
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "main" branch.
+2. Switch to the "main" branch - `git switch main`
 3. Follow step 5 and 6 from the Local deployment above.
 4. Run `docker-compose build` and then `docker-compose up`.
 5. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser.
@@ -45,7 +45,7 @@ This guide assumes you already have docker-compose installed but if not there ar
 ### Terraform Deployment
 This guide assumes you already have Terraform installed but once again there are many guides out there for you depending on your OS.
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "main" branch.
+2. Switch to the "main" branch - `git switch main`
 3. Follow steps 5 from the Local deployment above. Check the GCP project also exists already.
 4. Navigate into the terraform folder within the repository.
 5. Run the following commands:
