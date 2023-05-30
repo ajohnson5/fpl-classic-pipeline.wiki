@@ -1,8 +1,8 @@
 If you want to join in on the fun and inspect the performance of your own league then there are three entry points.
 
-*  Complete deployment with Terraform - branch = main
-*  Docker-Compose only deployment - branch = main
-*  Local deployment - branch = local
+*  Terraform Deployment (Complete Project)
+*  Docker-Compose deployment
+*  Local deployment
 
 With all of the deployments I assume you have a GCP account and have your service-account credentials stored on your machine. The environment variable `GOOGLE_APPLICATION_CREDENTIALS` must point to the location of your credentials json file. More information can be found here: [Credentials](https://cloud.google.com/iam/docs/keys-create-delete#iam-service-account-keys-create-console). There is an additional section at the bottom of this page for visualising your data using Looker Studio.
 
@@ -11,7 +11,7 @@ With all of the deployments I assume you have a GCP account and have your servic
 ### Local Deployment
 
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "local" branch - `git switch local`
+2. Delete the `dagster.yaml` file with the command `rm dagster.yaml`.
 3. Set up and active a Python virtual environment. Linux commands are shown below.
     1. `python3 -m venv venv`
     2. `source venv/bin/activate`
@@ -26,33 +26,31 @@ POSTGRES_USERNAME=admin
 POSTGRES_PASSWORD=<password of choice>
 POSTGRES_DB=fpl_db
 ```
-6. If the GCP project, dataset and bucket do not already exist, create then before proceeding.
-7. Run `dagster dev`.
+6. If the GCP project, dataset and bucket do not already exist, create them before proceeding.
+7. Run `dagster dev -m fpl_classic_pipeline`.
 8. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser. 
 
 
 ### Docker-Compose Deployment
 This guide assumes you already have docker-compose installed but if not there are many guides out there for you depending on your OS.
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "main" branch - `git switch main`
-3. Follow step 5 and 6 from the Local deployment above.
-4. Run `docker-compose build` and then `docker-compose up`.
-5. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser.
+2. Follow step 5 and 6 from the Local deployment above.
+3. Run `docker-compose build` and then `docker-compose up`.
+4. Optional - If you wish to use Dagit, Dagster's UI, visit http://localhost:3000/ in your web browser.
 
 
 
 ### Terraform Deployment
 This guide assumes you already have Terraform installed but once again there are many guides out there for you depending on your OS.
 1. Clone the fpl-classic-league repository to your local machine and navigate into it in the CLI tool of your choice.
-2. Switch to the "main" branch - `git switch main`
-3. Follow steps 5 from the Local deployment above. Check the GCP project also exists already.
-4. Navigate into the terraform folder within the repository.
-5. Run the following commands:
+2. Follow steps 5 from the Local deployment above. Check the GCP project also exists already.
+3. Navigate into the terraform folder within the repository.
+4. Run the following commands:
     1. `terraform init`
     2. `terraform validate`
     3. `terraform plan`
     4. `terraform apply` - If asked for confirmation type yes.
-6. Optional - If you wish to use Dagit, Dagster's UI, you first need to port forward port 3000. Then you can visit http://localhost:3000/ in your web browser.
+5. Optional - If you wish to use Dagit, Dagster's UI, you first need to port forward port 3000. Then you can visit http://localhost:3000/ in your web browser.
 
 
 ### Looker Studio
